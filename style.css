@@ -1,0 +1,848 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+/* =========================================
+   1. BASE STYLES & FONTS
+   ========================================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+    /* LOGO STYLES */
+/* --- FIXED NAVBAR WITH HANGING LOGO --- */
+.navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* Fixed height for the purple bar */
+    
+    background-color: #183be6;
+    display: flex;
+    justify-content: flex-end; /* Pushes the 'Register' button to the right */
+    align-items: center;
+    padding: 0 5%;
+    
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(87, 44, 174, 0.3);
+}
+
+/* THE HANGING LOGO CONTAINER */
+.navbar__logo {
+    position: absolute; /* Takes it out of the normal bar flow */
+    top: 0;             /* Sticks to the very top */
+    left: 5%;           /* Aligns with your left margin */
+    z-index: 1001;      /* Ensures it sits on top of everything */
+    
+    /* OPTIONAL: Adds a white background/shadow behind the logo like the design */
+    background: white;
+    padding: 5px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* THE LOGO IMAGE SIZE */
+.navbar__logo img {
+    height: 110px; /* Make it TALLER than the navbar (80px) */
+    width: auto;
+    display: block;
+}
+
+/* Adjust Register Button Position */
+.btn--register {
+    margin-left: auto; /* Ensures it stays on the right */
+}
+/* --- SCROLL ANIMATION STATES --- */
+
+/* 1. Transition for smooth resizing */
+.navbar, .navbar__logo, .navbar__logo img {
+    transition: all 0.4s ease-in-out;
+}
+
+/* 2. The "Scrolled" State (When user moves down) */
+.navbar.scrolled {
+    height: 70px; /* Make navbar slightly thinner */
+    box-shadow: 0 4px 15px rgba(150, 149, 209, 0.4);
+}
+
+/* Shrink the logo container */
+.navbar.scrolled .navbar__logo {
+    background: transparent; /* Remove white box */
+    box-shadow: none;        /* Remove shadow */
+    padding: 0;
+    top: 5px; /* Adjust vertical alignment */
+}
+
+/* Shrink the image */
+.navbar.scrolled .navbar__logo img {
+    height: 60px; /* Smaller size to fit inside */
+    border-radius: 0;
+}
+/* --- NAVBAR COLOR CHANGE ANIMATION --- */
+
+/* 1. Initial State (At the top) */
+.navbar {
+    /* OPTION A: Start Transparent (Good if you want to see the hero image behind it) */
+    /* background-color: transparent; */
+    
+    /* OPTION B: Start with your Purple Brand Color */
+    background-color: #828db0b5; 
+    
+    transition: background-color 0.4s ease, height 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* 2. Scrolled State (When user moves down) */
+.navbar.scrolled {
+    /* Change this to the color you want when scrolling */
+    background-color: #3447d8; /* Example: A Darker/Blackish Purple */
+    /* OR use 'white' if you plan to change text color too */
+    
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); /* Stronger shadow on scroll */
+}
+/* --- NAVBAR COLOR CHANGE ANIMATION --- */
+
+/* 1. Initial State (At the top) */
+
+.btn--register {
+    background: white;
+    color: #250448;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: transform 0.2s;
+}
+
+.btn--register:hover {
+    transform: scale(1.05);
+}
+
+/* --- REGISTER BUTTON SCROLL ANIMATION --- */
+
+/* 1. Add transition to the original button so it changes smoothly */
+.btn--register {
+    transition: all 0.3s ease;
+    border: 2px solid rgba(120, 197, 190, 0.45); /* Optional: adds a border to keep size consistent */
+}
+
+/* 2. New Style when Scrolled */
+.navbar.scrolled .btn--register {
+    /* Change Background to Gold (matches your text highlight) */
+    background-color: #F3D8A8; 
+    
+    /* Change Text Color */
+    color: #250448;
+    
+    /* Optional: Change Border */
+    border-color: #F3D8A8;
+    
+    /* Optional: Make it slightly smaller or different shadow */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* 3. Hover Effect remains active */
+.navbar.scrolled .btn--register:hover {
+    background-color: rgb(122, 92, 92);
+    border-color: white;
+    transform: scale(1.05);
+}
+/* =========================================
+   3. PURPLE HERO SECTION
+   ========================================= */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 5% 40px; /* Top padding allows space for Navbar */
+    position: relative;
+    overflow: hidden;
+    /* background-color: #250448; The Exact Deep Purple */
+    background-image: url(bg.jpg);
+    background-size: cover;
+    color: white;
+}
+
+/* Layout Grid: Text | Visuals | Form */
+.hero__container {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 1fr; 
+    gap: 30px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+/* --- LEFT COLUMN: TEXT --- */
+.hero__heading {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.text-gold {
+    color: #F3D8A8; /* Gold Highlight Color */
+}
+
+.hero__subheading {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    color: #F3D8A8;
+}
+
+.hero__pill {
+    background-color: #F3D8A8;
+    color: #250448;
+    padding: 15px 25px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    max-width: fit-content;
+}
+
+.pill-icon {
+    font-size: 1.5rem;
+}
+
+.pill-content strong {
+    font-size: 1.1rem;
+    display: block;
+}
+
+.pill-small {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+/* --- CENTER COLUMN: ANIMATION --- */
+.hero__visuals {
+    display: flex;
+    gap: 15px;
+    height: 500px; /* Limits the visible area */
+    justify-content: center;
+    overflow: hidden; 
+    /* Fade Effect at top and bottom */
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
+
+.scroll-col {
+    width: 130px;
+    position: relative;
+    border-radius: 100px; /* Oval Shape for Column */
+    overflow: hidden;
+}
+
+.scroll-track {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* The Magic Animation */
+    animation-duration: 20s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.scroll-track img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 100px; /* Oval Shape for Images */
+    display: block;
+    border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* Directions */
+.scroll-down .scroll-track {
+    animation-name: scrollDown;
+}
+
+.scroll-up .scroll-track {
+    animation-name: scrollUp;
+}
+
+@keyframes scrollUp {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+@keyframes scrollDown {
+    0% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+}
+
+/* --- RIGHT COLUMN: FORM --- */
+.hero__form-wrapper {
+    width: 100%;
+}
+
+.lead-form {
+    background: rgba(37, 4, 72, 0.6); /* Transparent Glass Effect */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+}
+
+.form-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: white;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+button{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 120px;
+    padding: 12px 24px;
+    background: white;
+    color: #6a1b9a;
+    border: none;
+    box-sizing: 8px;
+    font-weight: bold;
+    border-radius: 6px;
+    gap: 10px;
+}
+button.arrow{
+    justify-self: start;
+    font-weight: bold;
+}
+/* =========================================
+   4. RESPONSIVE (MOBILE/TABLET)
+   ========================================= */
+@media (max-width: 1024px) {
+    .hero__container {
+        grid-template-columns: 1fr 1fr; /* Text and Visuals share row */
+        grid-template-rows: auto auto; /* Form goes below */
+    }
+    .hero__form-wrapper {
+        grid-column: span 2;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: 80px;
+        height: auto;
+    }
+    .hero__container {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero__visuals {
+        height: 300px; /* Shorter on mobile */
+        width: 100%;
+    }
+    .hero__pill {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero__heading {
+        font-size: 2rem;
+    }
+}
+.logos {
+    padding: 60px 0;
+    background-color: #f8f9fa; /* Light gray background */
+    overflow: hidden; /* Hides the scrolling content */
+}
+
+.logos__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logos__heading {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #333;
+}
+
+/* Wrapper creates the boundary for the sliding track */
+.logos__wrapper {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 30px;
+    position: relative;
+    
+    /* Fade effect on edges (optional visual polish) */
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* The Track holds both the original and duplicate lists */
+.logos__track {
+    display: flex;
+    gap: 40px; /* Space between the two lists */
+    width: max-content; /* Ensure it fits all items */
+}
+
+/* The List of items */
+.logos__list {
+    display: flex;
+    gap: 40px; /* Space between individual logos */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.logos__item {
+    flex-shrink: 0; /* Prevent logos from squishing */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.logos__img {
+    max-width: 150px;
+    height: auto;
+    display: block;
+    filter: grayscale(50%); /* B&W by default */
+    transition: filter 0.3s ease;
+}
+
+/* --- Interactive States --- */
+
+/* Pause animation on hover or focus (Requirement) */
+.logos__wrapper:hover .logos__track,
+.logos__wrapper:focus-within .logos__track {
+    animation-play-state: paused;
+}
+
+/* Colorize logo on hover */
+.logos__item:hover .logos__img {
+    filter: grayscale(0%);
+}
+
+.logos__item:hover {
+    transform: scale(1.05);
+}
+
+/* --- Animations --- */
+
+/* Row 1: Left Animation */
+.logos__track--left {
+    animation: scroll-left 30s linear infinite;
+}
+
+/* Row 2: Right Animation */
+.logos__track--right {
+    animation: scroll-right 30s linear infinite;
+}
+
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Move left by 50% (since we duplicated the list) minus half the gap */
+        transform: translateX(calc(-50% - 20px)); 
+    }
+}
+
+@keyframes scroll-right {
+    0% {
+        transform: translateX(calc(-50% - 20px));
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* --- Accessibility: Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    .logos__track {
+        animation: none;
+        flex-wrap: wrap; /* Stack them normally if animation is off */
+        justify-content: center;
+    }
+    
+    /* Hide the duplicate list to avoid confusion */
+    .logos__list[aria-hidden="true"] {
+        display: none;
+    }
+}
+/* --- Choose School Section --- */
+
+.choose-school {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    overflow: hidden; /* Important for slider containment */
+}
+
+.choose-school__heading {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #333;
+}
+
+/* TRACK: Desktop Layout (Default) */
+.choose-school__track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Cards side-by-side */
+    gap: 20px;
+    transition: transform 0.3s ease-out; /* For mobile swipe animation */
+}
+
+/* CARD STYLING */
+.school-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.school-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.school-card__image-wrapper {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.school-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.school-card__badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #fca311;
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.school-card__content {
+    padding: 20px;
+}
+
+.school-card__title {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.school-card__info {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.school-card__link {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* DOTS (Hidden on Desktop) */
+.choose-school__dots {
+    display: none; 
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.choose-school__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #ddd;
+    border: none;
+    cursor: pointer;
+}
+
+.choose-school__dot--active {
+    background-color: #007bff;
+    transform: scale(1.2);
+}
+
+/* --- MOBILE & TABLET RESPONSIVENESS (The "Convert to Slider" logic) --- */
+@media (max-width: 992px) {
+    
+    .choose-school__track {
+        display: flex; /* Switch to Flex for horizontal sliding */
+        width: 100%;
+        gap: 0; /* Remove gap, handle spacing via padding if needed */
+        cursor: grab; /* Show user it's draggable */
+    }
+
+    .school-card {
+        min-width: 100%; /* Each card takes full width */
+        flex-shrink: 0;
+        border-radius: 0; /* Optional: squared edges on mobile */
+        border-left: none;
+        border-right: none;
+    }
+
+    .choose-school__dots {
+        display: flex; /* Show dots on mobile */
+    }
+}
+/* --- Exhibition Section --- */
+
+.exhibition {
+    padding: 80px 0;
+    background-color: #f0f2f5;
+}
+
+.exhibition__heading {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #2c3e50;
+}
+
+.exhibition__slider-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 50px; /* Space for buttons on left/right */
+}
+
+.exhibition__track-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+.exhibition__track {
+    display: flex;
+    gap: 20px;
+    padding: 10px 0; /* Space for box-shadow */
+    list-style: none;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* CARD STYLING */
+.exhibition__card {
+    /* Responsive sizing: Shows 3 cards on desktop */
+    min-width: calc(33.333% - 14px); 
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Stacks image and content vertically */
+    height: auto; /* Allow it to grow */
+}
+
+/* Consistent Height Logic */
+.exhibition__content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Key rule: forces footer/link to align at bottom */
+}
+
+.exhibition__image-box {
+    position: relative;
+    height: 200px;
+}
+
+.exhibition__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.exhibition__date {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e74c3c;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.exhibition__title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.exhibition__desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.exhibition__link {
+    margin-top: auto; /* Pushes link to the bottom of the card */
+    display: inline-block;
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.exhibition__link:hover {
+    color: #c0392b;
+    text-decoration: underline;
+}
+
+/* NAVIGATION BUTTONS */
+.exhibition__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    border: 1px solid #ddd;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #333;
+    transition: all 0.3s ease;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exhibition__btn:hover {
+    background: #e74c3c;
+    color: #fff;
+    border-color: #e74c3c;
+}
+
+.exhibition__btn--prev { left: 0; }
+.exhibition__btn--next { right: 0; }
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 992px) {
+    .exhibition__card {
+        min-width: calc(50% - 10px); /* 2 cards on tablet */
+    }
+}
+
+@media (max-width: 600px) {
+    .exhibition__card {
+        min-width: 100%; /* 1 card on mobile */
+    }
+    .exhibition__slider-container {
+        padding: 0 10px; /* Remove side padding on mobile */
+    }
+    .exhibition__btn {
+        display: none; /* Hide buttons on mobile (use swipe instead if desired, or keep generic scroll) */
+    }
+    .exhibition__track-wrapper {
+        overflow-x: auto; /* Allow native scrolling on mobile */
+        scroll-snap-type: x mandatory;
+    }
+    .exhibition__track {
+        width: max-content; /* Ensure track is long enough */
+    }
+}
+/* --- QA CRITERIA: PREFERS-REDUCED-MOTION --- */
+/* This forces all animations to stop for users who get motion sickness */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* specific fix for the infinite logo slider */
+    .logos__track {
+        animation: none !important;
+        transform: none !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+/* --- Footer --- */
+.footer {
+    background-color: #222;
+    color: #fff;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer__container {
+    max-width: 1000px;
+    margin: 0 auto;
+    font-size: 0.9rem;
+}
